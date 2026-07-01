@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phishing Detection Result</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color:#f4f6f9;
+            text-align:center;
+            padding:40px;
+        }
+
+        .container{
+            background:white;
+            max-width:700px;
+            margin:auto;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .safe{
+            color:green;
+        }
+
+        .danger{
+            color:red;
+        }
+
+        .risk-box{
+            font-size:24px;
+            margin:20px 0;
+        }
+
+        ul{
+            text-align:left;
+            display:inline-block;
+        }
+
+        a{
+            text-decoration:none;
+            background:#007bff;
+            color:white;
+            padding:10px 20px;
+            border-radius:5px;
+        }
+
+        a:hover{
+            background:#0056b3;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Phishing Detection Result</h1>
+
+    <hr>
+
+    <p><strong>URL:</strong></p>
+    <p>{{ url }}</p>
+
+    {% if "Phishing" in result %}
+        <h2 class="danger">{{ result }}</h2>
+    {% else %}
+        <h2 class="safe">{{ result }}</h2>
+    {% endif %}
+
+    <div class="risk-box">
+        <strong>Risk Score:</strong> {{ risk_score }}%
+    </div>
+
+    <h3>Reasons</h3>
+
+    {% if reasons %}
+        <ul>
+            {% for reason in reasons %}
+                <li>{{ reason }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No suspicious indicators found.</p>
+    {% endif %}
+
+    <br><br>
+
+    <a href="/">Check Another URL</a>
+
+</div>
+
+</body>
+</html>
